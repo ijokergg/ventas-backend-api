@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\VentaController;
 use App\Http\Controllers\Api\InventarioController;
+use App\Http\Controllers\Api\ReporteController;
 
 // =====================================
 // AUTH
@@ -52,7 +53,6 @@ Route::middleware('auth:api')->group(function () {
     Route::prefix('ventas')->group(function () {
 
         Route::get('/', [VentaController::class, 'index']);
-
         Route::post('/', [VentaController::class, 'store']);
     });
 
@@ -61,19 +61,64 @@ Route::middleware('auth:api')->group(function () {
     // =====================================
     Route::prefix('inventario')->group(function () {
 
-        // Listar movimientos
-        Route::get('/', [ InventarioController::class, 'index']);
+        Route::get('/', [InventarioController::class, 'index']);
 
-        // Ver movimiento
-        Route::get('/{id}', [ InventarioController::class, 'show']);
+        Route::get('/{id}', [InventarioController::class, 'show']);
 
-        // Kardex por producto
-        Route::get('/producto/{id}', [ InventarioController::class, 'producto']);
+        Route::get('/producto/{id}', [InventarioController::class, 'producto']);
 
-        // Entrada de stock
-        Route::post('/entrada', [  InventarioController::class,  'entrada']);
+        Route::post('/entrada', [InventarioController::class, 'entrada']);
 
-        // Ajuste de inventario
-        Route::post('/ajuste', [ InventarioController::class, 'ajuste']);
+        Route::post('/ajuste', [InventarioController::class, 'ajuste']);
+    });
+
+    // =====================================
+    // REPORTES
+    // =====================================
+    Route::prefix('reportes')->group(function () {
+
+        // CONSULTAS
+
+        Route::get(
+            '/ventas',
+            [ReporteController::class, 'ventas']
+        );
+
+        Route::get(
+            '/productos-mas-vendidos',
+            [ReporteController::class, 'productosMasVendidos']
+        );
+
+        Route::get(
+            '/inventario',
+            [ReporteController::class, 'inventario']
+        );
+
+        Route::get(
+            '/movimientos',
+            [ReporteController::class, 'movimientos']
+        );
+
+        // EXPORTAR EXCEL
+
+        Route::get(
+            '/ventas/excel',
+            [ReporteController::class, 'ventasExcel']
+        );
+
+        Route::get(
+            '/productos-mas-vendidos/excel',
+            [ReporteController::class, 'productosMasVendidosExcel']
+        );
+
+        Route::get(
+            '/inventario/excel',
+            [ReporteController::class, 'inventarioExcel']
+        );
+
+        Route::get(
+            '/movimientos/excel',
+            [ReporteController::class, 'movimientosExcel']
+        );
     });
 });

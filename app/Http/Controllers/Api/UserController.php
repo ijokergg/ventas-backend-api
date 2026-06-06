@@ -103,12 +103,32 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = User::findOrFail($id);
-        $user -> activo = false;    
-        $user -> save();
-       
+
+        if ($user->foto && file_exists(public_path($user->foto))) {
+            unlink(public_path($user->foto));
+        }
+
+        $user->delete();
 
         return response()->json([
             'message' => 'Usuario eliminado correctamente'
+        ]);
+    }
+
+    // =========================================
+    // DESACTIVAR/ ELIMINAR LOGICO
+    // =========================================
+    public function estadoUsuario($id)
+    {
+        $user = User::findOrFail($id);
+
+        $user->activo = !$user->activo;
+        $user->save();
+
+        return response()->json([
+            'message' => $user->activo
+                ? 'Usuario activado correctamente'
+                : 'Usuario desactivado correctamente'
         ]);
     }
 

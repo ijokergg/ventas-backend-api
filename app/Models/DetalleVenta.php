@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class DetalleVenta extends Model
 {
-    protected $table = 'gestion_ventas.detalle_venta'; 
+    protected $table = 'gestion_ventas.detalle_venta';
 
     protected $primaryKey = 'id_detalle';
 
@@ -23,5 +23,14 @@ class DetalleVenta extends Model
     public function producto()
     {
         return $this->belongsTo(Producto::class, 'id_producto', 'id_producto');
+    }
+
+    public function venta()
+    {
+        return $this->belongsTo(
+            Venta::class,
+            'id_venta',
+            'id_venta'
+        );
     }
 }
